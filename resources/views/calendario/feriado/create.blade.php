@@ -40,8 +40,8 @@
         <div class="mb-4">
             <label class="block font-semibold mb-1">Tipo</label>
             <select name="tipo" class="w-full border rounded-lg p-2">
-                <option value="feriado">Feriado</option>
-                <option value="sin_clases">Día sin clases</option>
+                <option value="feriado">Día Feriado</option>
+                <option value="sin_clases">Día No Lectivo</option>
             </select>
         </div>
 

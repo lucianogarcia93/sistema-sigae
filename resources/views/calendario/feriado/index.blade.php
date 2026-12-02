@@ -83,7 +83,7 @@
                             </span>
                         @else
                             <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                Sin clases
+                                No Lectivo
                             </span>
                         @endif
                     </td>

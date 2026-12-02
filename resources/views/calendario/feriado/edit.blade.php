@@ -44,10 +44,10 @@
             <label class="block font-semibold mb-1">Tipo</label>
             <select name="tipo" class="w-full border rounded-lg p-2">
                 <option value="feriado" {{ $feriado->tipo == 'feriado' ? 'selected' : '' }}>
-                    Feriado
+                    Día Feriado
                 </option>
                 <option value="sin_clases" {{ $feriado->tipo == 'sin_clases' ? 'selected' : '' }}>
-                    Día sin clases
+                    Día No Lectivo
                 </option>
             </select>
         </div>

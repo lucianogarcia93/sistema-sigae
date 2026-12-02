@@ -106,7 +106,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Año</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Año Escolar</label>
                 <select name="anio" required
                     class="w-full px-3 py-3 sm:px-4 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     <option value="">Seleccione año</option>
