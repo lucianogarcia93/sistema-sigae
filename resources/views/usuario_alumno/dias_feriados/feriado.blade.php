@@ -5,7 +5,7 @@
 <div class="bg-white p-6 rounded-xl shadow">
 
     <h1 class="text-2xl font-bold mb-6 text-gray-800">
-        Feriados Institucionales
+        Días Feriados y No Lectivos
     </h1>
 
     <table class="w-full text-sm">

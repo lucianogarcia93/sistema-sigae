@@ -168,33 +168,39 @@ class AlumnoController extends Controller
     }
 
     // RESUMEN DE ASISTENCIAS
-    public function resumen()
-    {
-        $usuario = Auth::user();
-        $alumno = Alumno::where('user_id', $usuario->id)->first();
 
-        $inicioMes = Carbon::now()->startOfMonth();
-        $finMes = Carbon::now()->endOfMonth();
+public function resumen()
+{
+    $usuario = Auth::user();
+    $alumno = Alumno::where('user_id', $usuario->id)->first();
 
-        $asistenciasMes = AsistenciaAlumno::where('alumno_id', $alumno->id)
-            ->whereBetween('fecha', [$inicioMes, $finMes])
-            ->where('estado', 'presente')
-            ->count();
+    $inicioAnio = Carbon::now()->startOfYear();
+    $finAnio = Carbon::now()->endOfYear();
 
-        $totalClases = AsistenciaAlumno::where('alumno_id', $alumno->id)
-            ->whereBetween('fecha', [$inicioMes, $finMes])
-            ->count();
+    $asistenciasAnio = AsistenciaAlumno::where('alumno_id', $alumno->id)
+        ->whereBetween('fecha', [$inicioAnio, $finAnio])
+        ->where('estado', 'presente')
+        ->count();
 
-        $porcentaje = $totalClases > 0
-            ? round(($asistenciasMes / $totalClases) * 100)
-            : 0;
+    $totalClases = AsistenciaAlumno::where('alumno_id', $alumno->id)
+        ->whereBetween('fecha', [$inicioAnio, $finAnio])
+        ->count();
 
-        $ultima = AsistenciaAlumno::where('alumno_id', $alumno->id)
-            ->latest('fecha')
-            ->first();
+    $porcentaje = $totalClases > 0
+        ? round(($asistenciasAnio / $totalClases) * 100)
+        : 0;
 
-        return view('usuario_alumno.resumen.general', compact('asistenciasMes','porcentaje','ultima'));
-    }
+    $ultima = AsistenciaAlumno::where('alumno_id', $alumno->id)
+        ->latest('fecha')
+        ->first();
+
+    return view('usuario_alumno.resumen.general', compact(
+        'asistenciasAnio',
+        'porcentaje',
+        'ultima'
+    ));
+}
+
 
     // VER DATOS PERSONALES
     public function verDatosPersonales()
