@@ -1,10 +1,10 @@
 HTTP/1.1 200 OK
 Content-Type: text/html; charset=UTF-8
-Date: Wed, 09 Dec 2026 15:01:08 GMT
+Date: Wed, 09 Dec 2026 15:51:03 GMT
 Host: sistema-sigae-production.up.railway.app
 Server: railway-hikari
 x-powered-by: PHP/8.2.36
-x-railway-request-id: sE4XjPlVQJGzSwObezItjw
+x-railway-request-id: iCLwqECxSXGZGh8HHn5Ytg
 Transfer-Encoding: chunked
 x-hikari-trace: gru1.jrt2
 x-railway-edge: gru1
