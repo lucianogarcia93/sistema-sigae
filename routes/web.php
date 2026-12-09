@@ -46,13 +46,18 @@ Route::get('alumnos/confirmar/{token}', [AlumnoController::class, 'confirmar'])
 
 // DIAGNOSTICO TEMPORAL DE SESIONES - ELIMINAR DESPUES DE PROBAR
 Route::get('/_diag-sesion-sigae-7291', function () {
+    $archivo = null;
+    $linea = null;
 
-    header('X-SIGAE-PHP-HEADER: correcto');
-    header('Set-Cookie: sigae_php_route=funciona; Path=/; Secure; HttpOnly; SameSite=Lax');
+    $enviados = headers_sent($archivo, $linea);
 
-    return response('LARAVEL ROUTE PHP HEADER OK', 200);
+    return response()->json([
+        'headers_sent' => $enviados,
+        'archivo' => $archivo,
+        'linea' => $linea,
+        'buffer' => ob_get_level(),
+    ]);
 });
-
 
 
 /*
