@@ -41,24 +41,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('alumnos/confirmar/{token}', [AlumnoController::class, 'confirmar'])
     ->name('alumnos.confirmar');
 
-
-
-// DIAGNOSTICO TEMPORAL DE SESIONES - ELIMINAR DESPUES DE PROBAR
-Route::get('/_diag-sesion-sigae-7291', function () {
-    $archivo = null;
-    $linea = null;
-
-    $enviados = headers_sent($archivo, $linea);
-
-    return response()->json([
-        'headers_sent' => $enviados,
-        'archivo' => $archivo,
-        'linea' => $linea,
-        'buffer' => ob_get_level(),
-    ]);
-});
-
-
 /*
 |--------------------------------------------------------------------------
 | INSCRIPCIÓN PÚBLICA DE ALUMNOS (SIN LOGIN)
