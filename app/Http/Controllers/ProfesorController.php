@@ -7,13 +7,17 @@ use Illuminate\Http\Request;
 
 class ProfesorController extends Controller
 {
+
     public function index(Request $request)
     {
-        $profesores = Profesor::when($request->search, function($query) use ($request){
+        $profesores = Profesor::with([
+                'asignaciones.cursoMateria.materia'
+            ])
+            ->when($request->search, function($query) use ($request){
 
                 $query->where('nombre','like','%'.$request->search.'%')
-                      ->orWhere('apellido','like','%'.$request->search.'%')
-                      ->orWhere('dni','like','%'.$request->search.'%');
+                    ->orWhere('apellido','like','%'.$request->search.'%')
+                    ->orWhere('dni','like','%'.$request->search.'%');
 
             })
             ->orderBy('id','desc')
@@ -21,6 +25,7 @@ class ProfesorController extends Controller
 
         return view('academica.profesores.index', compact('profesores'));
     }
+
 
     public function create()
     {

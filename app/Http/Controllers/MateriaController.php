@@ -3,22 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Materia;
-use App\Models\Profesor;
 use Illuminate\Http\Request;
 
 class MateriaController extends Controller
 {
-
     public function index(Request $request)
     {
         $search = $request->search;
 
-        $materias = Materia::with('profesor') // ya no buscamos 'curso'
-
+        $materias = Materia::query()
             ->when($search, function ($query) use ($search) {
                 $query->where('nombre', 'like', "%{$search}%");
             })
-
             ->latest()
             ->paginate(10);
 
@@ -27,27 +23,23 @@ class MateriaController extends Controller
 
     public function create()
     {
-        $profesores = Profesor::where('activo', true)->get();
-        // no necesitamos cursos aquí
-
-        return view('academica.materias.create', compact('profesores'));
+        return view('academica.materias.create');
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'nombre' => 'required|string|max:255|unique:materias,nombre',
-            'codigo' => 'required|unique:materias,codigo',
-            'profesor_id' => 'required|exists:profesores,id',
-        ],[
-            'codigo.unique' => 'Este código de materia ya está registrado.'
         ]);
 
-        Materia::create($request->all());
+        Materia::create([
+            'nombre' => $request->nombre,
+            'activo' => true,
+        ]);
 
         return redirect()
             ->route('academica.materias.index')
-            ->with('success','Materia creada correctamente');
+            ->with('success', 'Materia creada correctamente.');
     }
 
     public function show(Materia $materia)
@@ -57,24 +49,17 @@ class MateriaController extends Controller
 
     public function edit(Materia $materia)
     {
-        $profesores = Profesor::where('activo', true)->get();
-        // no necesitamos cursos aquí
-
-        return view('academica.materias.edit', compact('materia', 'profesores'));
+        return view('academica.materias.edit', compact('materia'));
     }
 
     public function update(Request $request, Materia $materia)
     {
         $request->validate([
-            'nombre' => 'required|string|max:255',
-            'codigo' => 'nullable|string|max:50',
-            'profesor_id' => 'required|exists:profesores,id',
+            'nombre' => 'required|string|max:255|unique:materias,nombre,' . $materia->id,
         ]);
 
         $materia->update([
             'nombre' => $request->nombre,
-            'codigo' => $request->codigo,
-            'profesor_id' => $request->profesor_id,
         ]);
 
         return redirect()
@@ -91,5 +76,4 @@ class MateriaController extends Controller
             ->route('academica.materias.index')
             ->with('success', 'Estado de la materia actualizado.');
     }
-
 }

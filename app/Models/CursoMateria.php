@@ -29,4 +29,9 @@ class CursoMateria extends Model
     {
         return $this->belongsTo(Materia::class);
     }
+    
+    public function asignaciones()
+    {
+        return $this->hasMany(AsignacionProfesor::class, 'curso_materia_id');
+    }
 }

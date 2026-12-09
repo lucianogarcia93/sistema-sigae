@@ -1,3 +1,4 @@
+
 @extends('layouts.dashboard')
 
 @section('content')
@@ -32,9 +33,13 @@
 
             @foreach($materias as $materia)
 
+                @php
+                    $profesores = $profesoresPorMateria->get($materia->id, collect());
+                @endphp
+
                 <label class="flex items-center gap-3 border rounded-lg p-3 hover:bg-gray-50 cursor-pointer">
 
-                    <input 
+                    <input
                         type="checkbox"
                         name="materias[]"
                         value="{{ $materia->id }}"
@@ -47,8 +52,16 @@
                             {{ $materia->nombre }}
                         </p>
 
-                        <p class="text-xs text-gray-400">
-                            Código: {{ $materia->codigo }}
+                        <p class="text-xs text-gray-500 mt-1">
+                            <strong>Profesor/es:</strong>
+
+                            @if($profesores->isNotEmpty())
+                                {{ $profesores->map(function ($profesor) {
+                                    return $profesor->nombre . ' ' . $profesor->apellido;
+                                })->implode(', ') }}
+                            @else
+                                ninguno
+                            @endif
                         </p>
                     </div>
 
@@ -68,7 +81,7 @@
 
             <button type="submit"
                     class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
-                    Guardar Materias
+                Guardar Materias
             </button>
 
         </div>

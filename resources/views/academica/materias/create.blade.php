@@ -1,3 +1,4 @@
+
 @extends('layouts.dashboard')
 
 @section('content')
@@ -28,25 +29,13 @@
             <div class="flex flex-col gap-6">
 
                 <div>
-                    <label class="block text-sm font-medium mb-1">Nombre</label>
-                    <input type="text" name="nombre" class="w-full border rounded-lg px-4 py-2" required>
-                </div>
+                    <label class="block text-sm font-medium mb-1">Materia</label>
 
-                <div>
-                    <label class="block text-sm font-medium mb-1">Código</label>
-                    <input type="text" name="codigo" class="w-full border rounded-lg px-4 py-2">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Profesor</label>
-                    <select name="profesor_id" class="w-full border rounded-lg px-4 py-2" required>
-                        <option value ="">Seleccionar Profesor</option>
-                        @foreach($profesores as $profesor)
-                            <option value="{{ $profesor->id }}">
-                                {{ $profesor->nombre }} {{ $profesor->apellido }}
-                            </option>
-                        @endforeach
-                    </select>
+                    <input type="text"
+                           name="nombre"
+                           value="{{ old('nombre') }}"
+                           class="w-full border rounded-lg px-4 py-2"
+                           required>
                 </div>
 
             </div>
@@ -55,10 +44,11 @@
 
                 <a href="{{ route('academica.materias.index') }}"
                    class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-lg">
-                   Cancelar
+                    Cancelar
                 </a>
 
-                <button class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
                     Guardar Materia
                 </button>
 

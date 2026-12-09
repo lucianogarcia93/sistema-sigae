@@ -1,3 +1,4 @@
+
 @extends('layouts.dashboard')
 
 @section('content')
@@ -29,33 +30,13 @@
             <div class="flex flex-col gap-6">
 
                 <div>
-                    <label class="block text-sm font-medium mb-1">Nombre</label>
+                    <label class="block text-sm font-medium mb-1">Materia</label>
+
                     <input type="text"
                            name="nombre"
                            value="{{ old('nombre', $materia->nombre) }}"
                            class="w-full border rounded-lg px-4 py-2"
                            required>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Código</label>
-                    <input type="text"
-                           name="codigo"
-                           value="{{ old('codigo', $materia->codigo) }}"
-                           class="w-full border rounded-lg px-4 py-2">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium mb-1">Profesor</label>
-                    <select name="profesor_id" class="w-full border rounded-lg px-4 py-2" required>
-                        <option value="">Seleccionar Profesor</option>
-                        @foreach($profesores as $profesor)
-                            <option value="{{ $profesor->id }}"
-                                {{ old('profesor_id', $materia->profesor_id) == $profesor->id ? 'selected' : '' }}>
-                                {{ $profesor->nombre }} {{ $profesor->apellido }}
-                            </option>
-                        @endforeach
-                    </select>
                 </div>
 
             </div>
@@ -64,7 +45,7 @@
 
                 <a href="{{ route('academica.materias.index') }}"
                    class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-lg">
-                   Cancelar
+                    Cancelar
                 </a>
 
                 <button type="submit"

@@ -16,4 +16,12 @@ class Profesor extends Model
     ];
 
     protected $dates = ['deleted_at'];
+
+    /**
+     * Asignaciones académicas del profesor.
+     */
+    public function asignaciones()
+    {
+        return $this->hasMany(AsignacionProfesor::class, 'profesor_id');
+    }
 }

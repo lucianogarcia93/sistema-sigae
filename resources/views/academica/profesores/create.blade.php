@@ -5,8 +5,8 @@
 <div class="max-w-3xl mx-auto">
 
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-800">👨‍🏫 Crear Curso</h1>
-        <p class="text-gray-500 text-sm">Registrar nuevo curso académico</p>
+        <h1 class="text-3xl font-bold text-gray-800">👨‍🏫 Crear Profesor</h1>
+        <p class="text-gray-500 text-sm">Registrar nuevo profesor</p>
     </div>
 
     @if ($errors->any())

@@ -5,7 +5,7 @@
 <div class="max-w-xl mx-auto text-center">
 
     <h1 class="text-2xl font-bold mb-4">
-        Codigo QR de inscripción
+        Código QR de inscripción de alumnos
     </h1>
 
     <p class="mb-4">

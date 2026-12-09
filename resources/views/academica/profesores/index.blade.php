@@ -1,3 +1,4 @@
+
 @extends('layouts.dashboard')
 
 @section('content')
@@ -10,18 +11,11 @@
             <h1 class="text-3xl font-bold text-gray-800">👨‍🏫 Gestión de Profesores</h1>
             <p class="text-gray-500 text-sm">Administración de docentes del sistema</p>
         </div>
-
-        <a href="{{ route('academica.profesores.create') }}"
-           class="bg-gradient-to-r from-blue-600 to-blue-800 hover:scale-105 transition transform text-white px-5 py-2 rounded-xl shadow-lg w-full sm:w-auto text-center">
-            Nuevo Profesor
-        </a>
     </div>
 
     <!-- BUSCADOR -->
     <div class="bg-white p-4 rounded-xl shadow mb-6">
-
         <form method="GET" action="{{ route('academica.profesores.index') }}">
-
             <div class="flex flex-col sm:flex-row gap-3">
 
                 <input type="text"
@@ -36,7 +30,6 @@
                 </button>
 
             </div>
-
         </form>
     </div>
 
@@ -44,6 +37,13 @@
     @if(session('success'))
         <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded mb-6">
             {{ session('success') }}
+        </div>
+    @endif
+
+    <!-- MENSAJE ERROR -->
+    @if(session('error'))
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded mb-6">
+            {{ session('error') }}
         </div>
     @endif
 
@@ -59,6 +59,7 @@
                     <th class="px-6 py-3 text-left">Apellido</th>
                     <th class="px-6 py-3 text-left">DNI</th>
                     <th class="px-6 py-3 text-left">Email</th>
+                    <th class="px-6 py-3 text-left">Materia asignada</th>
                     <th class="px-6 py-3 text-left">Estado</th>
                     <th class="px-6 py-3 text-right">Acciones</th>
                 </tr>
@@ -88,6 +89,23 @@
 
                     <td class="px-6 py-4 text-gray-600">
                         {{ $profesor->email ?? '-' }}
+                    </td>
+
+                    <!-- MATERIAS ASIGNADAS -->
+                    <td class="px-6 py-4 text-gray-700">
+                        @php
+                            $materias = $profesor->asignaciones
+                                ->pluck('cursoMateria.materia.nombre')
+                                ->filter()
+                                ->unique()
+                                ->values();
+                        @endphp
+
+                        @if($materias->isNotEmpty())
+                            {{ $materias->implode(', ') }}
+                        @else
+                            <span class="text-gray-400">Sin asignaciones</span>
+                        @endif
                     </td>
 
                     <td class="px-6 py-4">
@@ -137,7 +155,7 @@
                 @empty
 
                 <tr>
-                    <td colspan="7" class="text-center py-8 text-gray-400">
+                    <td colspan="8" class="text-center py-8 text-gray-400">
                         No hay profesores registrados.
                     </td>
                 </tr>

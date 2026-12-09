@@ -9,19 +9,23 @@ class Materia extends Model
 {
     use HasFactory;
 
-
     protected $table = 'materias';
 
     protected $fillable = [
-    'nombre',
-    'codigo',
-    'profesor_id',
-    'activo'
-];
+        'nombre',
+        'activo'
+    ];
 
-    public function profesor()
+    // Relación con las asignaciones de profesores
+    public function asignaciones()
     {
-        return $this->belongsTo(Profesor::class);
+        return $this->hasManyThrough(
+            AsignacionProfesor::class,
+            CursoMateria::class,
+            'materia_id',
+            'curso_materia_id',
+            'id',
+            'id'
+        );
     }
-
 }

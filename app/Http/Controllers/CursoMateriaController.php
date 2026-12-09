@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Curso;
 use App\Models\Materia;
+use App\Models\AsignacionProfesor;
 
 class CursoMateriaController extends Controller
 {
@@ -17,10 +18,38 @@ class CursoMateriaController extends Controller
 
         $materiasAsignadas = $curso->materias->pluck('id')->toArray();
 
+        // Obtener profesores asignados a las materias de este curso
+        // durante el año actual.
+        $asignaciones = AsignacionProfesor::with([
+                'profesor',
+                'cursoMateria'
+            ])
+            ->where('anio', date('Y'))
+            ->whereHas('cursoMateria', function ($query) use ($curso) {
+                $query->where('curso_id', $curso->id);
+            })
+            ->get();
+
+        // Agrupar profesores por materia
+        $profesoresPorMateria = $asignaciones
+            ->filter(function ($asignacion) {
+                return $asignacion->profesor && $asignacion->cursoMateria;
+            })
+            ->groupBy(function ($asignacion) {
+                return $asignacion->cursoMateria->materia_id;
+            })
+            ->map(function ($asignaciones) {
+                return $asignaciones
+                    ->pluck('profesor')
+                    ->unique('id')
+                    ->values();
+            });
+
         return view('academica.cursos.materias', compact(
             'curso',
             'materias',
-            'materiasAsignadas'
+            'materiasAsignadas',
+            'profesoresPorMateria'
         ));
     }
 
