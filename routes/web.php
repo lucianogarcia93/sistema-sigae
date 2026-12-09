@@ -49,11 +49,8 @@ Route::get('/_diag-sesion-sigae-7291', function () {
     return response()->json([
         'session_driver' => config('session.driver'),
         'session_cookie' => config('session.cookie'),
-        'session_secure' => config('session.secure'),
-        'session_domain' => config('session.domain'),
-        'session_path' => config('session.path'),
         'session_started' => session()->isStarted(),
-    ]);
+    ])->cookie('sigae_prueba', 'funciona', 5);
 });
 
 
