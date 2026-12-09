@@ -1,3 +1,4 @@
+
 FROM php:8.2-cli
 
 # Instalar dependencias
@@ -20,14 +21,18 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 
-# Instalar Laravel
+# Instalar dependencias de Laravel
 RUN composer install --no-dev --optimize-autoloader
 
-# Permisos
-RUN chmod -R 775 storage bootstrap/cache
+# Crear directorios y establecer permisos
+RUN mkdir -p storage/framework/sessions \
+    storage/framework/cache \
+    storage/framework/views \
+    bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
 # Puerto
 EXPOSE 8080
 
-# Comando de inicio
-CMD php artisan serve --host=0.0.0.0 --port=8080
+# Limpiar configuración cacheada e iniciar Laravel
+CMD php artisan config:clear && php artisan route:clear && php artisan view:clear && php artisan serve --host=0.0.0.0 --port=8080
