@@ -50,8 +50,11 @@ Route::get('/_diag-sesion-sigae-7291', function () {
         'session_driver' => config('session.driver'),
         'session_cookie' => config('session.cookie'),
         'session_started' => session()->isStarted(),
-    ])->cookie('sigae_prueba', 'funciona', 5);
+    ])
+    ->header('X-SIGAE-DIAGNOSTICO', 'correcto')
+    ->withCookie(cookie('sigae_prueba', 'funciona', 5));
 });
+
 
 
 /*
